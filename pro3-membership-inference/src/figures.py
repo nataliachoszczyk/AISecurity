@@ -272,7 +272,9 @@ def fig_results(table: pd.DataFrame, records, out) -> None:
     for i, (v, s) in enumerate(zip(t["TPR@5%FPR mean"], t["TPR@5%FPR std"])):
         a.text(v + s + 0.02, i, f"{v:.3f}", va="center", fontsize=9)
     a.axvline(0.18, color=NON_MEMBER, ls="--", lw=1.2)
-    a.text(0.19, -0.6, "best score without a model (0.18)", fontsize=8, color=NON_MEMBER, va="bottom")
+    # x in data units, y in axes units: the label stays above the frame.
+    a.text(0.19, 1.01, "best score without a model (0.18)", fontsize=8, color=NON_MEMBER, va="bottom",
+           transform=a.get_xaxis_transform())
     a.set_yticks(range(len(order)), order)
     a.invert_yaxis()
     a.set_xlim(0, 1.12)
