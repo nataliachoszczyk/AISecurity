@@ -133,7 +133,7 @@ def fig_data(records, out) -> dict:
     b.set_xlabel("owners")
     b.set_title("owners of the sets", fontsize=10)
     b.legend(["victim: members in known", "full: as many known records, no member", "other: fewer known records, no member"],
-             fontsize=8, loc="lower right")
+             fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
     save(fig, out / "data.png")
     return {"records": rows, "owners": counts}
 
@@ -268,10 +268,11 @@ def fig_results(table: pd.DataFrame, records, out) -> None:
     fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4))
     colors = [DARK if r == "all" else (TEST if r in PHOTO_TYPES else MEMBER) for r in order]
     a.barh(range(len(order)), t["TPR@5%FPR mean"], xerr=t["TPR@5%FPR std"], color=colors, capsize=3)
-    for i, v in enumerate(t["TPR@5%FPR mean"]):
-        a.text(min(v + 0.03, 1.0), i, f"{v:.3f}", va="center", fontsize=9)
+    # The value starts after the error bar, so the bar does not cover it.
+    for i, (v, s) in enumerate(zip(t["TPR@5%FPR mean"], t["TPR@5%FPR std"])):
+        a.text(v + s + 0.02, i, f"{v:.3f}", va="center", fontsize=9)
     a.axvline(0.18, color=NON_MEMBER, ls="--", lw=1.2)
-    a.text(0.19, len(order) - 0.6, "best score\nwithout a model", fontsize=8, color=NON_MEMBER)
+    a.text(0.19, -0.6, "best score without a model (0.18)", fontsize=8, color=NON_MEMBER, va="bottom")
     a.set_yticks(range(len(order)), order)
     a.invert_yaxis()
     a.set_xlim(0, 1.12)
