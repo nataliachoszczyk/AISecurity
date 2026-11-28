@@ -37,3 +37,4 @@
 - Added `src/refmodel.py` in the version of the commit that ran the job `shadow` (without the photo shadow models).
 - Added `src/attacks.py` with only the functions of `explore_v8`. The code of the functions has no change.
 - Added `docs/RESULTS.md` with the row of attacks-v8a.
+- Added `src/figures.py` and the job `2026-11-28_23_readme-figures` (CPU). The job draws the figures of the README into `assets/`.
