@@ -38,3 +38,6 @@
 - Added `src/attacks.py` with only the functions of `explore_v8`. The code of the functions has no change.
 - Added `docs/RESULTS.md` with the row of attacks-v8a.
 - Added `src/figures.py` and the job `2026-11-28_23_readme-figures` (CPU). The job draws the figures of the README into `assets/`.
+- Job `readme-figures` is complete. Copied the 7 figures into `assets/`. The validation gives the same numbers as attacks-v8a.
+- Added `README.md` of the project and the section of project 3 in the main README.
+- Job `readme-figures` versions 2 and 3: moved the legend of `data.png` and two labels of `results.png`, so that they do not cover numbers.

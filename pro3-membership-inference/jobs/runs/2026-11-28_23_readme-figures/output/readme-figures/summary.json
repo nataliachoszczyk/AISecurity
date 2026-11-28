@@ -1,0 +1,147 @@
+{
+  "data": {
+    "records": [
+      {
+        "source_type": "photographer",
+        "known members": 72,
+        "known non-members": 528,
+        "test": 840
+      },
+      {
+        "source_type": "podcast",
+        "known members": 32,
+        "known non-members": 224,
+        "test": 320
+      },
+      {
+        "source_type": "research group",
+        "known members": 72,
+        "known non-members": 528,
+        "test": 840
+      },
+      {
+        "source_type": "writer",
+        "known members": 72,
+        "known non-members": 528,
+        "test": 840
+      },
+      {
+        "source_type": "web photo",
+        "known members": 255,
+        "known non-members": 959,
+        "test": 890
+      },
+      {
+        "source_type": "forum post",
+        "known members": 330,
+        "known non-members": 1400,
+        "test": 1270
+      }
+    ],
+    "owners": {
+      "writer": {
+        "victim": 12,
+        "full": 8,
+        "other": 40
+      },
+      "research group": {
+        "victim": 12,
+        "full": 8,
+        "other": 40
+      },
+      "podcast": {
+        "victim": 8,
+        "full": 6,
+        "other": 26
+      },
+      "photographer": {
+        "victim": 12,
+        "full": 8,
+        "other": 40
+      }
+    }
+  },
+  "single_features": {
+    "forum post": {
+      "loss": 0.155,
+      "zlib": 0.182,
+      "mink20": 0.167,
+      "minkpp20": 0.267,
+      "ref": 0.194,
+      "dom": 0.703,
+      "lira_gain": 0.739,
+      "lira_llr": 0.161,
+      "lira_slope": 0.127
+    },
+    "writer": {
+      "loss": 0.222,
+      "zlib": 0.236,
+      "mink20": 0.292,
+      "minkpp20": 0.486,
+      "ref": 0.736,
+      "dom": 0.889,
+      "lira_gain": 0.875,
+      "lira_llr": 0.125,
+      "lira_slope": 0.111
+    },
+    "research group": {
+      "loss": 0.319,
+      "zlib": 0.542,
+      "mink20": 0.486,
+      "minkpp20": 0.694,
+      "ref": 0.764,
+      "dom": 1.0,
+      "lira_gain": 0.986,
+      "lira_llr": 0.181,
+      "lira_slope": 0.181
+    },
+    "podcast": {
+      "loss": 0.344,
+      "zlib": 0.406,
+      "mink20": 0.469,
+      "minkpp20": 0.625,
+      "ref": 0.969,
+      "dom": 1.0,
+      "lira_gain": 1.0,
+      "lira_llr": 0.375,
+      "lira_slope": 0.375
+    },
+    "photographer": {
+      "loss": 0.208,
+      "ref_img": 0.319,
+      "ref_txt": 0.319,
+      "img_gain": 0.069,
+      "noise10_drop": 0.153,
+      "dom_own": 0.403,
+      "lira_own_llr": 0.042
+    },
+    "web photo": {
+      "loss": 0.137,
+      "ref_img": 0.114,
+      "ref_txt": 0.118,
+      "img_gain": 0.039,
+      "noise10_drop": 0.051,
+      "dom_own": 0.122,
+      "lira_own_llr": 0.043
+    }
+  },
+  "lira": {
+    "member": {
+      "tokens": 238,
+      "slope": 0.411
+    },
+    "non-member": {
+      "tokens": 172,
+      "slope": -0.042
+    }
+  },
+  "scores": {
+    "threshold": -0.57,
+    "forum post": 0.827,
+    "web photo": 0.216,
+    "writer": 0.847,
+    "research group": 0.972,
+    "podcast": 0.906,
+    "photographer": 0.542
+  }
+}
