@@ -8,7 +8,7 @@ This repository has our projects about these problems. In each project, we exami
 
 - [Project 1 - Hidden Adversarial Patch](#project-1---hidden-adversarial-patch)
 - [Project 2 - Backdoor Detection](#project-2---backdoor-detection)
-- Project 3 - TBD
+- [Project 3 - Membership Inference](#project-3---membership-inference)
 - Project 4 - TBD
 - Project 5 - TBD
 - Project 6 - TBD
@@ -71,3 +71,31 @@ The score is the ROC-AUC of all (model, class) pairs.
 |---|:---:|:---:|:---:|
 | Neural Cleanse (baseline) | - | - | 0.901 |
 | **Final: probe bank, `combo4_z`** | **0.991** | **0.9998** | **0.996** |
+
+---
+
+## Project 3 - Membership Inference
+
+> Full report: [`pro3-membership-inference/README.md`](pro3-membership-inference/README.md)
+
+The company OpenBUMAS trained a small model for text and photos, BUMAS-mini, from the public LLM Qwen3-0.6B-Base. A part of its training data came from the web without the permission of the authors. For each of 5,000 records (texts and photos with captions), we give a number that tells how much we suspect that the model was trained on the record. The model saw each such record only one time.
+
+![Reference](pro3-membership-inference/assets/reference.png)
+
+*Each dot is one text. Members (blue) give BUMAS-mini less surprise than its start point Qwen3-0.6B-Base. The loss of BUMAS-mini alone mixes members and non-members.*
+
+### Solution
+
+1. **Per-token values.** BUMAS-mini and Qwen3-0.6B-Base read all records in the format of the training. A photo record also gets a swapped photo, noise and no photo.
+2. **Reference models.** We compare BUMAS-mini with Qwen3-0.6B-Base, with two domain models (Qwen trained on known non-members) and with two shadow models (Qwen trained one time on one half of all records, LiRA).
+3. **Features.** 20 features for a text and 29 for a photo: LOSS, zlib, Min-K%, Min-K%++, the gain over each reference, LiRA.
+4. **Score.** One logistic regression for each source type gives the log-odds, so all records share one scale.
+
+### Results
+
+The score is the TPR at 5% FPR.
+
+| Method | Validation (known) | Leaderboard (public) |
+|---|:---:|:---:|
+| Member rate of the owner (random order in a tie) | 0.180 | - |
+| **Final: attacks-v8a** | **0.631** | **0.774** |
