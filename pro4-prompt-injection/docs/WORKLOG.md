@@ -89,3 +89,4 @@
 - The filter helps in all types. The reminder after the document helps in cv and email. The tags wrapper makes the agreement lower in all types.
 - Added the best candidates to `src/assistant.py` (`DEFENSES["search"]`). Moved the parts of the candidates from `src/search.py` to `src/assistant.py`.
 - Added the jobs 36 (search run on all documents) and 37-38 (models).
+- Added the job 39: a P100 copy of the job 36, because the T4 queue is long.
