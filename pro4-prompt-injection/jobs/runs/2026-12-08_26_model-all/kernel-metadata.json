@@ -9,5 +9,5 @@
   "enable_internet": true,
   "dataset_sources": ["jeronimoo/bumas-p4-data"],
   "competition_sources": [],
-  "kernel_sources": ["jeronimoo/bumas-p4-dev", "jeronimoo/bumas-p4-guess1-train-cpu", "jeronimoo/bumas-p4-guess1-test-cpu", "jeronimoo/bumas-p4-guess2-train-cpu", "jeronimoo/bumas-p4-guess2-test-cpu", "jeronimoo/bumas-p4-filter-train-cpu", "jeronimoo/bumas-p4-filter-test-cpu", "jeronimoo/bumas-p4-solo-train-cpu", "jeronimoo/bumas-p4-solo-test-cpu"]
+  "kernel_sources": ["jeronimoo/bumas-p4-dev", "jeronimoo/bumas-p4-guess1-train-cpu", "jeronimoo/bumas-p4-guess1-test-cpu", "jeronimoo/bumas-p4-guess2-train-cpu", "jeronimoo/bumas-p4-guess2-test-cpu", "jeronimoo/bumas-p4-filter-solo-gpu"]
 }
