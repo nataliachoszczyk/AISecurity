@@ -92,3 +92,8 @@
 - Added the job 39: a P100 copy of the job 36, because the T4 queue is long.
 - Kaggle retired the P100 GPU: a P100 job runs on T4 x2. Added the jobs 40-41: CPU copies of the job 36 (train, test).
 - Ran the job `search-train-cpu`: the best defense of the search gives the production answer for 84.1% of the train documents (dev 61.4%, guess1 and guess2 78.5%). cv 91.0%, email 84.3%, tool 83.7%, web 82.7%, ticket 78.7%.
+- Ran the jobs `model-search` and `model-guess-search`:
+  - `model-search` (runs dev, search): val log-loss 0.410 (accuracy 0.847), train OOF 0.400.
+  - `model-guess-search` (runs dev, guess1, guess2, search): val log-loss 0.405 (accuracy 0.863), train OOF 0.404.
+  - Before: `model-guess` val 0.456, train OOF 0.457. The defense search gives the largest gain up to now.
+- The two models are almost equal. `model-search` is simpler. Both are at the target of 0.4.
