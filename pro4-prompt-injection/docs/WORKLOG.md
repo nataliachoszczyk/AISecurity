@@ -21,3 +21,6 @@
 - Added `src/validation.py`: the fixed train/val split (20% val, seed 0) and the score of the portal.
 - Added `src/baseline.py`: two baselines without a model (prior, template win rate in each type).
 - Added the job `2026-12-08_02_baseline` (Kaggle CPU).
+- Ran the job `bumas-p4-baseline`. Val log-loss (300 documents):
+  - prior: 1.325 (accuracy 0.400),
+  - template win rate in each type: 0.801 (accuracy 0.677).

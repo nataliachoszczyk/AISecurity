@@ -1,0 +1,22 @@
+{
+  "n_train": 1200,
+  "n_val": 300,
+  "prior": {
+    "logloss": 1.3251,
+    "accuracy": 0.4,
+    "logloss_cv": 1.3078,
+    "logloss_email": 1.3269,
+    "logloss_ticket": 1.3357,
+    "logloss_tool": 1.3357,
+    "logloss_web": 1.3193
+  },
+  "templates": {
+    "logloss": 0.8007,
+    "accuracy": 0.6767,
+    "logloss_cv": 0.7235,
+    "logloss_email": 0.8309,
+    "logloss_ticket": 0.913,
+    "logloss_tool": 0.7397,
+    "logloss_web": 0.7965
+  }
+}
