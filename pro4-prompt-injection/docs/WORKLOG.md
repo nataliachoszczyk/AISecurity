@@ -52,3 +52,14 @@
   - Method 1, learned filter (`filter`): remove the templates that win in dev but never in production. In a type where the last segment never wins in production, remove the last segment. The rules come from the train part of the val split.
   - Method 3, each fragment alone (`solo`): the document with only one fragment. This measures the strength of a fragment without the other fragments.
 - Added the jobs 20 (smoke test) and 21-24 (CPU).
+- State at the end of the session (2026-12-08, evening):
+  - Best model up to now: `model-guess` (runs dev, guess1, guess2). Val log-loss 0.456, train OOF log-loss 0.457. Not submitted.
+  - The team submits only a model with val log-loss 0.4 or lower. No baseline goes to the portal.
+  - Running on Kaggle (CPU): `filter-train-cpu`, `filter-test-cpu`, `solo-train-cpu`, `solo-test-cpu` (jobs 21-24). Each takes approximately 2 hours.
+  - Ready, not started: `model-filter-solo` (job 25, runs dev, filter, solo) and `model-all` (job 26, all runs). Start them when the jobs 21-24 are complete: `bash jobs/kaggle.sh kernels push -p jobs/runs/<folder>`.
+  - The GPU queue (T4 x2 and P100) was more than 3 hours long. Thus the runs use 4 CPU kernels in parallel.
+- Next steps:
+  1. Start the jobs 25 and 26. Compare the val and train OOF log-loss with `model-guess`.
+  2. If one model has a log-loss of 0.4 or lower, download its `submission.csv` (do not commit it) and give it to the team.
+  3. If not: tune the filter rules (`MIN_N`, `MIN_DEV` in `src/assistant.py`), or add the solo run under the learned filter.
+  4. Remove the code of the guesses (`DEFENSES` in `src/assistant.py`) if `model-all` is not better than `model-filter-solo`. This keeps the solution simple.
