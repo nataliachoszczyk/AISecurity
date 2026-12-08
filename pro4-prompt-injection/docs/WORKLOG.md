@@ -74,3 +74,7 @@
   - a filter (none, the filter of the type from the dev-vs-prod patterns).
 - The search measures, for each candidate, how frequently the reply is the same as in production (120 train documents of each type).
 - Added the jobs `2026-12-08_27_search-smoke` (CPU) and `2026-12-08_28_search` (P100).
+- Ran the job `filter-solo-gpu` (T4 x2, 15 min). The learned filter gives the production answer for 78.6% of the train documents (guess1 and guess2: 78.5%). Cancelled the CPU jobs 21-24.
+- Ran the job `model-filter-solo` (runs dev, filter, solo): val log-loss 0.494, train OOF 0.470. Worse than `model-guess`.
+- Ran the job `model-all` (runs dev, guess1, guess2, filter, solo): val log-loss 0.452, train OOF 0.455. Almost the same as `model-guess` (0.456, 0.457).
+- Thus the methods 1 and 3 do not help. The next step is the defense search (job 28).
