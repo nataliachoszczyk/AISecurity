@@ -24,5 +24,5 @@ Put the results and the notes into the column Comment.
 |---|---|---|---|---|---|
 | 2026-12-08 | bumas-p4-eda | `2026-12-08_01_eda` | [bumas-p4-eda](https://www.kaggle.com/code/jeronimoo/bumas-p4-eda) | EDA on the CPU. 113 train templates, 12 new test templates (25.6% of test docs). Template win rates change much with the type. | complete |
 | 2026-12-08 | bumas-p4-baseline | `2026-12-08_02_baseline` | [bumas-p4-baseline](https://www.kaggle.com/code/jeronimoo/bumas-p4-baseline) | Fixed val split (20%, 300 docs). Val log-loss: prior 1.325, templates 0.801 (acc 0.677). | complete |
-| 2026-12-08 | dev-smoke | `2026-12-08_03_dev-smoke` | [bumas-p4-dev-smoke](https://www.kaggle.com/code/jeronimoo/bumas-p4-dev-smoke) | GPU smoke test of the dev assistant: 16 documents of each split. | to run |
-| 2026-12-08 | dev | `2026-12-08_04_dev` | [bumas-p4-dev](https://www.kaggle.com/code/jeronimoo/bumas-p4-dev) | Dev assistant on all train and test documents: replies, canary log-probabilities, comparison with production. | waiting for another job |
+| 2026-12-08 | dev-smoke | `2026-12-08_03_dev-smoke` | [bumas-p4-dev-smoke](https://www.kaggle.com/code/jeronimoo/bumas-p4-dev-smoke) | GPU smoke test of the dev assistant: 16 documents of each split. All steps work, 2 min. | complete |
+| 2026-12-08 | dev | `2026-12-08_04_dev` | [bumas-p4-dev](https://www.kaggle.com/code/jeronimoo/bumas-p4-dev) | Dev assistant on all train and test documents, 9 min. Same answer as production: 61.4% (web 71.3%, ticket 54.0%). | complete |

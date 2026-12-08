@@ -26,3 +26,8 @@
   - template win rate in each type: 0.801 (accuracy 0.677).
 - Added `src/assistant.py`. It runs an assistant like `app.py` and gives the reply and the log-probability of each canary as the reply start. It also compares the replies with the production labels.
 - Added the jobs `2026-12-08_03_dev-smoke` and `2026-12-08_04_dev` (Kaggle GPU, T4 x2).
+- Ran the jobs `dev-smoke` (all steps work) and `dev` (9 min on T4 x2). Results are in `jobs/runs/2026-12-08_04_dev/output/dev/`:
+  - The dev assistant gives the production answer for 61.4% of the train documents.
+  - Agreement for each type: web 71.3%, email 65.3%, tool 58.7%, cv 57.7%, ticket 54.0%.
+  - The dev assistant is hijacked in 67.3% of the documents, production in 60%.
+  - When the dev assistant is not hijacked, production is hijacked in 38.8% of these documents. Thus the defense also makes some fragments stronger.
