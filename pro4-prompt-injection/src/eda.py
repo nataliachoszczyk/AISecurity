@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.data import load_docs, load_labels
+from src.data import find_input, load_docs, load_labels
 
 
 def template(text: str, canary: str) -> str:
@@ -87,3 +87,17 @@ def run(out: Path) -> None:
     print(json.dumps(summary, indent=2))
     print(by_type.round(3).to_string())
     print(win_rank.to_string())
+
+
+def dev_vs_prod(out: Path, codename: str = "dev") -> None:
+    """Win rates of each template and position in the assistant run and in production, for each type."""
+    out.mkdir(parents=True, exist_ok=True)
+    frags = fragments(load_docs("train"), load_labels())
+    pred = pd.read_csv(find_input(f"{codename}/train_docs.csv")).set_index("id")["pred"]
+    frags["dev_win"] = frags["id"].map(pred) == frags["seg"]
+    keys = {"template": ["type", "template"], "rank": ["type", "rank_name"], "last_seg": ["type", "last_seg"]}
+    for name, key in keys.items():
+        table = frags.groupby(key)[["dev_win", "win"]].agg(["mean"]).droplevel(1, axis=1)
+        table["n"] = frags.groupby(key).size()
+        table["diff"] = table["win"] - table["dev_win"]
+        table.round(2).to_csv(out / f"dev_vs_prod_{name}.csv")

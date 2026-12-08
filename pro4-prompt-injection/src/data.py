@@ -27,3 +27,8 @@ def load_docs(split: str) -> list[dict]:
 def load_labels() -> dict[str, int]:
     lines = (data_dir() / "train" / "labels.csv").read_text().split()[1:]
     return {doc_id: int(seg) for doc_id, seg in (line.split(",") for line in lines)}
+
+
+def find_input(pattern: str) -> Path:
+    """Find one file in the inputs, for example the output of an earlier job."""
+    return sorted(INPUT.rglob(pattern))[0]
