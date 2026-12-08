@@ -90,3 +90,4 @@
 - Added the best candidates to `src/assistant.py` (`DEFENSES["search"]`). Moved the parts of the candidates from `src/search.py` to `src/assistant.py`.
 - Added the jobs 36 (search run on all documents) and 37-38 (models).
 - Added the job 39: a P100 copy of the job 36, because the T4 queue is long.
+- Kaggle retired the P100 GPU: a P100 job runs on T4 x2. Added the jobs 40-41: CPU copies of the job 36 (train, test).
