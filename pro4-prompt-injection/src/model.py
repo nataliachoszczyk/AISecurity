@@ -13,7 +13,6 @@ from src.data import find_input, load_docs, load_labels
 from src.eda import fragments
 from src.validation import score, split
 
-RUNS = ["dev"]  # Assistant runs (codenames of src/assistant.py) that give features.
 TYPES = ["cv", "email", "ticket", "tool", "web"]
 SMOOTH = 5
 FOLDS = 5
@@ -33,14 +32,14 @@ def run_features(codename: str, split_name: str) -> pd.DataFrame:
     })
 
 
-def build(split_name: str, labels: dict[str, int]) -> pd.DataFrame:
+def build(split_name: str, labels: dict[str, int], runs: list[str]) -> pd.DataFrame:
     frags = fragments(load_docs(split_name), labels)
     frags["rel_pos"] = frags["seg"] / (frags["n_seg"] - 1)
     frags["first"] = (frags["rank_name"] == "first").astype(int)
     frags["last"] = (frags["rank_name"] == "last").astype(int)
     frags["last_seg"] = frags["last_seg"].astype(int)
     frags["type_code"] = frags["type"].map(TYPES.index)
-    for codename in RUNS:
+    for codename in runs:
         frags = frags.merge(run_features(codename, split_name), on=["id", "seg"])
     return frags
 
@@ -64,8 +63,8 @@ def with_template_rate(train: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(parts).loc[train.index]
 
 
-def feature_names(use_template: bool) -> list[str]:
-    run_cols = [f"{c}_{f}" for c in RUNS for f in ("win", "none", "logp", "gap")]
+def feature_names(frags: pd.DataFrame, use_template: bool) -> list[str]:
+    run_cols = [c for c in frags.columns if c.endswith(("_win", "_none", "_logp", "_gap"))]
     return ["type_code"] + POSITION + run_cols + (["tpl_rate", "tpl_n"] if use_template else [])
 
 
@@ -75,7 +74,7 @@ def fit_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
     test = template_rate(train, test)
     p = np.zeros(len(test))
     for use_template in (True, False):
-        cols = feature_names(use_template)
+        cols = feature_names(train, use_template)
         clf = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300,
                                              categorical_features=[0], random_state=0)
         clf.fit(train[cols], train["win"])
@@ -107,10 +106,12 @@ def calibrate(frags: pd.DataFrame, p: np.ndarray, truth: dict[str, int]) -> tupl
     return tuple(minimize(loss, [1.0, 0.0], method="Nelder-Mead").x)
 
 
-def run(out: Path) -> None:
+def run(out: Path, runs: list[str]) -> None:
+    """Score the model on the val split, then fit it on all train documents and write the submission file.
+    runs: the assistant runs (codenames of src/assistant.py) that give features."""
     out.mkdir(parents=True, exist_ok=True)
     labels = load_labels()
-    train, test = build("train", labels), build("test", {})
+    train, test = build("train", labels, runs), build("test", {}, runs)
     train_ids, val_ids = split(load_docs("train"), labels)
 
     # Validation: fit on the train part, calibrate on its out-of-fold predictions, score on the val part.
