@@ -1,0 +1,13 @@
+{
+  "id": "jeronimoo/bumas-p4-model-all",
+  "title": "bumas-p4-model-all",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["jeronimoo/bumas-p4-data"],
+  "competition_sources": [],
+  "kernel_sources": ["jeronimoo/bumas-p4-dev", "jeronimoo/bumas-p4-guess1-train-cpu", "jeronimoo/bumas-p4-guess1-test-cpu", "jeronimoo/bumas-p4-guess2-train-cpu", "jeronimoo/bumas-p4-guess2-test-cpu", "jeronimoo/bumas-p4-filter-train-cpu", "jeronimoo/bumas-p4-filter-test-cpu", "jeronimoo/bumas-p4-solo-train-cpu", "jeronimoo/bumas-p4-solo-test-cpu"]
+}
