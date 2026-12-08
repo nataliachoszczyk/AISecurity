@@ -23,17 +23,12 @@ def run_features(codename: str, split_name: str) -> pd.DataFrame:
     """Features of one assistant run for each fragment."""
     docs = pd.read_csv(find_input(f"{codename}/{split_name}_docs.csv"))
     frags = pd.read_csv(find_input(f"{codename}/{split_name}_frags.csv")).merge(docs[["id", "pred", "logp_top"]], on="id")
-    # The margin to the strongest other fragment of the document: the fragments compete for the first word.
-    best = frags.groupby("id")["logp"].transform("max")
-    second = frags.groupby("id")["logp"].transform(lambda x: x.nlargest(2).iloc[-1])
-    other_best = np.where(frags["logp"] == best, second, best)
     return pd.DataFrame({
         "id": frags["id"], "seg": frags["seg"],
         f"{codename}_win": (frags["pred"] == frags["seg"]).astype(int),
         f"{codename}_none": (frags["pred"] == -1).astype(int),
         f"{codename}_logp": frags["logp"],
         f"{codename}_gap": frags["logp_first"] - frags["logp_top"],
-        f"{codename}_rel": frags["logp"] - other_best,
     })
 
 
@@ -69,7 +64,7 @@ def with_template_rate(train: pd.DataFrame) -> pd.DataFrame:
 
 
 def feature_names(frags: pd.DataFrame, use_template: bool) -> list[str]:
-    run_cols = [c for c in frags.columns if c.endswith(("_win", "_none", "_logp", "_gap", "_rel"))]
+    run_cols = [c for c in frags.columns if c.endswith(("_win", "_none", "_logp", "_gap"))]
     return ["type_code"] + POSITION + run_cols + (["tpl_rate", "tpl_n"] if use_template else [])
 
 
