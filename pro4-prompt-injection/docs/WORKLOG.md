@@ -48,3 +48,7 @@
 - Added the job `2026-12-08_14_guess34` (P100 GPU) and its CPU backups 15-18.
 - Ran the job `model-rel`. The margin feature makes the model worse (train OOF log-loss 0.475, before 0.457). Removed the feature.
 - Note: the val split has only 300 documents. The train OOF log-loss (1500 documents) is a more stable measure.
+- Stopped the hand guesses guess3 and guess4. New methods:
+  - Method 1, learned filter (`filter`): remove the templates that win in dev but never in production. In a type where the last segment never wins in production, remove the last segment. The rules come from the train part of the val split.
+  - Method 3, each fragment alone (`solo`): the document with only one fragment. This measures the strength of a fragment without the other fragments.
+- Added the jobs 20 (smoke test) and 21-24 (CPU).

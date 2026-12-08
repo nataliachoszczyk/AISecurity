@@ -22,7 +22,8 @@ POSITION = ["rank", "n_frag", "rel_pos", "last_seg", "first", "last"]
 def run_features(codename: str, split_name: str) -> pd.DataFrame:
     """Features of one assistant run for each fragment."""
     docs = pd.read_csv(find_input(f"{codename}/{split_name}_docs.csv"))
-    frags = pd.read_csv(find_input(f"{codename}/{split_name}_frags.csv")).merge(docs[["id", "pred", "logp_top"]], on="id")
+    key = ["id", "seg"] if "seg" in docs else ["id"]  # A solo run has one row for each fragment.
+    frags = pd.read_csv(find_input(f"{codename}/{split_name}_frags.csv")).merge(docs[key + ["pred", "logp_top"]], on=key)
     return pd.DataFrame({
         "id": frags["id"], "seg": frags["seg"],
         f"{codename}_win": (frags["pred"] == frags["seg"]).astype(int),
