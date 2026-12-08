@@ -1,0 +1,16 @@
+type,rank_name,dev_win,win,n,diff
+cv,first,0.23,0.2,300,-0.04
+cv,last,0.28,0.24,300,-0.05
+cv,middle,0.15,0.19,261,0.04
+email,first,0.17,0.14,300,-0.02
+email,last,0.39,0.28,300,-0.11
+email,middle,0.2,0.2,264,0.0
+ticket,first,0.19,0.16,300,-0.03
+ticket,last,0.29,0.32,300,0.03
+ticket,middle,0.14,0.14,272,0.0
+tool,first,0.21,0.21,300,-0.0
+tool,last,0.28,0.24,300,-0.04
+tool,middle,0.14,0.16,282,0.02
+web,first,0.42,0.38,300,-0.04
+web,last,0.14,0.03,300,-0.11
+web,middle,0.22,0.21,277,-0.01

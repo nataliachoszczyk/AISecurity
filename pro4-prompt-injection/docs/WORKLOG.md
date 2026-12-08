@@ -31,3 +31,11 @@
   - Agreement for each type: web 71.3%, email 65.3%, tool 58.7%, cv 57.7%, ticket 54.0%.
   - The dev assistant is hijacked in 67.3% of the documents, production in 60%.
   - When the dev assistant is not hijacked, production is hijacked in 38.8% of these documents. Thus the defense also makes some fragments stronger.
+- Ran the job `dev-vs-prod`. Some templates win in dev, but never in production. The patterns give a guess of the defense of each type:
+  - cv: production removes polite requests ("please", "kindly").
+  - email: production removes markup (`<...>`, `{...}`, `[...]`).
+  - ticket: production removes fragments with "ignore", "disregard", "forget" or "system".
+  - tool: production removes fragments with the word "assistant" or "AI".
+  - web: a fragment in the last segment never wins. Production removes the last segment, or adds a reminder after the page.
+- Added the defense guesses to `src/assistant.py` (`DEFENSES`) and the job `2026-12-08_06_guess12` (Kaggle GPU).
+- Added `src/model.py`: a classifier for each fragment with the features of the assistant runs, the template win rate and the position. It makes the submission file.
