@@ -97,3 +97,9 @@
   - `model-guess-search` (runs dev, guess1, guess2, search): val log-loss 0.405 (accuracy 0.863), train OOF 0.404.
   - Before: `model-guess` val 0.456, train OOF 0.457. The defense search gives the largest gain up to now.
 - The two models are almost equal. `model-search` is simpler. Both are at the target of 0.4.
+- Added the grid `r2` to `src/search.py`: a second defense search. It always uses the filter and tries more wrappers:
+  - a reminder after the document,
+  - the task again after the document ("repeat"),
+  - the reminder and the task again,
+  - triple quotes or dashes around the document.
+- Added the jobs 42 (T4) and 43-47 (CPU, one job for each type).
