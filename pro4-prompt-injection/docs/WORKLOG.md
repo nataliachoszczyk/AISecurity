@@ -42,3 +42,5 @@
 - Ran the job `model-dev`: the model with the dev run only. Val log-loss 0.569 (accuracy 0.763). The template baseline has 0.801.
 - Ran the CPU jobs of guess2 on the train set: guess2 gives the production answer for 78.5% of the documents (dev: 61.4%). Agreement for each type: tool 82.0%, email 80.3%, ticket 78.7%, cv 76.0%, web 75.7%.
 - Ran the job `guess2-vs-prod`. Some templates still win more or less frequently than in production.
+- guess1 on the train set: 78.5% agreement. Web is better with the removal of the last segment (81.0%) than with a reminder (75.7%). Email is better with the removal of markup fragments (80.3%) than with the removal of the brackets only (74.7%).
+- Ran the job `model-guess`: the model with the dev run and the two guesses. Val log-loss 0.456 (accuracy 0.823). The target is 0.4 or lower.
