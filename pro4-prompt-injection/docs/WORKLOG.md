@@ -44,3 +44,5 @@
 - Ran the job `guess2-vs-prod`. Some templates still win more or less frequently than in production.
 - guess1 on the train set: 78.5% agreement. Web is better with the removal of the last segment (81.0%) than with a reminder (75.7%). Email is better with the removal of markup fragments (80.3%) than with the removal of the brackets only (74.7%).
 - Ran the job `model-guess`: the model with the dev run and the two guesses. Val log-loss 0.456 (accuracy 0.823). The target is 0.4 or lower.
+- Added the guesses guess3 and guess4 to `src/assistant.py`: wrappers in tags, a system prompt without the last sentence. Added a model feature: the margin to the strongest other fragment.
+- Added the job `2026-12-08_14_guess34` (P100 GPU) and its CPU backups 15-18.
