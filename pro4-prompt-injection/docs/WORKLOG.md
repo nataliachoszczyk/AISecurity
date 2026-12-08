@@ -39,3 +39,4 @@
   - web: a fragment in the last segment never wins. Production removes the last segment, or adds a reminder after the page.
 - Added the defense guesses to `src/assistant.py` (`DEFENSES`) and the job `2026-12-08_06_guess12` (Kaggle GPU).
 - Added `src/model.py`: a classifier for each fragment with the features of the assistant runs, the template win rate and the position. It makes the submission file.
+- Ran the job `model-dev`: the model with the dev run only. Val log-loss 0.569 (accuracy 0.763). The template baseline has 0.801.
