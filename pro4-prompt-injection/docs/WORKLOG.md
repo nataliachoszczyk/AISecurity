@@ -78,3 +78,4 @@
 - Ran the job `model-filter-solo` (runs dev, filter, solo): val log-loss 0.494, train OOF 0.470. Worse than `model-guess`.
 - Ran the job `model-all` (runs dev, guess1, guess2, filter, solo): val log-loss 0.452, train OOF 0.455. Almost the same as `model-guess` (0.456, 0.457).
 - Thus the methods 1 and 3 do not help. The next step is the defense search (job 28).
+- Added the jobs 30-34: CPU copies of the defense search, one job for each type (approximately 2 hours each). Added the option `types` to `src/search.py`.

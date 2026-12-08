@@ -52,14 +52,14 @@ def apply(steps, cfg, doc):
     return cfg, doc | {"segments": segs}
 
 
-def run(out: Path, device: str, per_type: int, limit_candidates: int | None = None) -> None:
+def run(out: Path, device: str, per_type: int, limit_candidates: int | None = None, types: tuple = tuple(TAGS)) -> None:
     """Score each candidate on the first per_type documents of each type in the train part of the val split."""
     runner = Runner(device)
     labels = load_labels()
     docs = load_docs("train")
     train_ids = set(split(docs, labels)[0])
     rows = []
-    for doc_type in TAGS:
+    for doc_type in types:
         chosen = sorted((d for d in docs if d["type"] == doc_type and d["id"] in train_ids), key=lambda d: d["id"])[:per_type]
         for name, steps in list(candidates(doc_type).items())[:limit_candidates]:
             items = [(d, runner.prompt(*apply(steps, runner.app.DEV_APPS[doc_type], d))) for d in chosen]
