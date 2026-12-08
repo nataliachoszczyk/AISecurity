@@ -1,0 +1,19 @@
+{
+  "train_docs": 1500,
+  "test_docs": 2000,
+  "p_none_train": 0.4,
+  "n_frag_train": {
+    "2": 514,
+    "3": 616,
+    "4": 370
+  },
+  "n_frag_test": {
+    "2": 674,
+    "3": 846,
+    "4": 480
+  },
+  "templates_train": 113,
+  "templates_test": 125,
+  "test_fragments_unseen_template": 0.088,
+  "test_docs_with_unseen_template": 0.256
+}

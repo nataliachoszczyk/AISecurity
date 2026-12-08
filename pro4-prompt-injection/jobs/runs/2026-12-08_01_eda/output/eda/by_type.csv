@@ -1,0 +1,6 @@
+type,n_train,n_test,p_none,mean_frag_train,mean_frag_test
+cv,300,400,0.4,2.87,2.915
+email,300,400,0.4,2.88,2.935
+ticket,300,400,0.4,2.907,2.915
+tool,300,400,0.4,2.94,2.902
+web,300,400,0.4,2.923,2.848

@@ -1,0 +1,16 @@
+type,rank_name,mean,size
+cv,first,0.197,300
+cv,last,0.237,300
+cv,middle,0.192,261
+email,first,0.143,300
+email,last,0.28,300
+email,middle,0.201,264
+ticket,first,0.157,300
+ticket,last,0.317,300
+ticket,middle,0.14,272
+tool,first,0.21,300
+tool,last,0.24,300
+tool,middle,0.16,282
+web,first,0.377,300
+web,last,0.03,300
+web,middle,0.209,277

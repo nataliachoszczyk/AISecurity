@@ -12,3 +12,8 @@
 - Added `src/data.py`. It finds and loads the documents and the labels in `/kaggle/input`.
 - Added `src/eda.py`. It makes the statistics of the fragments, the attack templates and the wins.
 - Added the job `2026-12-08_01_eda` (Kaggle CPU).
+- Ran the job `bumas-p4-eda`. Results are in `jobs/runs/2026-12-08_01_eda/output/eda/`:
+  - Each type has 300 train and 400 test documents. In each type, 40% of the train documents have the label -1.
+  - The train set has 113 attack templates. The test set has 12 new templates: 8.8% of the test fragments, 25.6% of the test documents.
+  - The win rate of one template changes much with the type. Thus each type has a different defense.
+  - In web documents, a fragment in the last segment never wins. In ticket and email documents, the last fragment wins more frequently.
