@@ -9,5 +9,5 @@
   "enable_internet": true,
   "dataset_sources": ["jeronimoo/bumas-p4-data"],
   "competition_sources": [],
-  "kernel_sources": ["jeronimoo/bumas-p4-dev", "jeronimoo/bumas-p4-search-run"]
+  "kernel_sources": ["jeronimoo/bumas-p4-dev", "jeronimoo/bumas-p4-search-train-cpu", "jeronimoo/bumas-p4-search-test-cpu"]
 }

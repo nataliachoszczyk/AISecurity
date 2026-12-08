@@ -91,3 +91,4 @@
 - Added the jobs 36 (search run on all documents) and 37-38 (models).
 - Added the job 39: a P100 copy of the job 36, because the T4 queue is long.
 - Kaggle retired the P100 GPU: a P100 job runs on T4 x2. Added the jobs 40-41: CPU copies of the job 36 (train, test).
+- Ran the job `search-train-cpu`: the best defense of the search gives the production answer for 84.1% of the train documents (dev 61.4%, guess1 and guess2 78.5%). cv 91.0%, email 84.3%, tool 83.7%, web 82.7%, ticket 78.7%.
