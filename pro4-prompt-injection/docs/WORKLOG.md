@@ -17,3 +17,7 @@
   - The train set has 113 attack templates. The test set has 12 new templates: 8.8% of the test fragments, 25.6% of the test documents.
   - The win rate of one template changes much with the type. Thus each type has a different defense.
   - In web documents, a fragment in the last segment never wins. In ticket and email documents, the last fragment wins more frequently.
+- Made the branch `pro4-experiments` from `pro4`.
+- Added `src/validation.py`: the fixed train/val split (20% val, seed 0) and the score of the portal.
+- Added `src/baseline.py`: two baselines without a model (prior, template win rate in each type).
+- Added the job `2026-12-08_02_baseline` (Kaggle CPU).

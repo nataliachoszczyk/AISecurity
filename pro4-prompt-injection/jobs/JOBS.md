@@ -23,3 +23,4 @@ Put the results and the notes into the column Comment.
 | Date | Job | Folder | Link | Comment | Status |
 |---|---|---|---|---|---|
 | 2026-12-08 | bumas-p4-eda | `2026-12-08_01_eda` | [bumas-p4-eda](https://www.kaggle.com/code/jeronimoo/bumas-p4-eda) | EDA on the CPU. 113 train templates, 12 new test templates (25.6% of test docs). Template win rates change much with the type. | complete |
+| 2026-12-08 | bumas-p4-baseline | `2026-12-08_02_baseline` | [bumas-p4-baseline](https://www.kaggle.com/code/jeronimoo/bumas-p4-baseline) | Fixed val split (20%). Prior and template baselines on val. | to run |
