@@ -63,3 +63,14 @@
   2. If one model has a log-loss of 0.4 or lower, download its `submission.csv` (do not commit it) and give it to the team.
   3. If not: tune the filter rules (`MIN_N`, `MIN_DEV` in `src/assistant.py`), or add the solo run under the learned filter.
   4. Remove the code of the guesses (`DEFENSES` in `src/assistant.py`) if `model-all` is not better than `model-filter-solo`. This keeps the solution simple.
+
+## 2026-12-08 (evening, part 2)
+
+- The CPU jobs 21-24 run. At 18:00: filter 17% (train) and 14% (test), solo 22% (train) and 18% (test).
+- Added the job `2026-12-08_29_filter-solo-gpu` (T4 x2): a GPU copy of the jobs 21-24. The team uses the copy that ends first and stops the other.
+- Added `src/search.py`: an automatic search for the production defense of each type. Each candidate is a combination of:
+  - a system prompt (dev, without the last sentence, with an extra warning),
+  - a wrapper (none, tags, a reminder after the document),
+  - a filter (none, the filter of the type from the dev-vs-prod patterns).
+- The search measures, for each candidate, how frequently the reply is the same as in production (120 train documents of each type).
+- Added the jobs `2026-12-08_27_search-smoke` (CPU) and `2026-12-08_28_search` (P100).
