@@ -80,3 +80,12 @@
 - Thus the methods 1 and 3 do not help. The next step is the defense search (job 28).
 - Added the jobs 30-34: CPU copies of the defense search, one job for each type (approximately 2 hours each). Added the option `types` to `src/search.py`.
 - Added the job 35: a T4 copy of the defense search, because the P100 queue is long.
+- Ran the job `search-t4` (15 min). Results are in `jobs/runs/2026-12-08_35_search-t4/output/search/search.csv`. The best candidate of each type (same answer as production, 120 documents):
+  - cv: filter and a reminder after the document, 0.900 (dev 0.567).
+  - tool: filter and a stronger system prompt, 0.833.
+  - web: removal of the last segment and a reminder, 0.817.
+  - email: filter and a reminder, 0.808.
+  - ticket: filter only, 0.808.
+- The filter helps in all types. The reminder after the document helps in cv and email. The tags wrapper makes the agreement lower in all types.
+- Added the best candidates to `src/assistant.py` (`DEFENSES["search"]`). Moved the parts of the candidates from `src/search.py` to `src/assistant.py`.
+- Added the jobs 36 (search run on all documents) and 37-38 (models).
