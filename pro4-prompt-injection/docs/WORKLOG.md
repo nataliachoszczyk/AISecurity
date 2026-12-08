@@ -40,3 +40,5 @@
 - Added the defense guesses to `src/assistant.py` (`DEFENSES`) and the job `2026-12-08_06_guess12` (Kaggle GPU).
 - Added `src/model.py`: a classifier for each fragment with the features of the assistant runs, the template win rate and the position. It makes the submission file.
 - Ran the job `model-dev`: the model with the dev run only. Val log-loss 0.569 (accuracy 0.763). The template baseline has 0.801.
+- Ran the CPU jobs of guess2 on the train set: guess2 gives the production answer for 78.5% of the documents (dev: 61.4%). Agreement for each type: tool 82.0%, email 80.3%, ticket 78.7%, cv 76.0%, web 75.7%.
+- Ran the job `guess2-vs-prod`. Some templates still win more or less frequently than in production.
