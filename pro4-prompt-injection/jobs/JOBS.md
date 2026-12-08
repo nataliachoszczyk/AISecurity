@@ -22,3 +22,4 @@ Put the results and the notes into the column Comment.
 
 | Date | Job | Folder | Link | Comment | Status |
 |---|---|---|---|---|---|
+| 2026-12-08 | bumas-p4-eda | `2026-12-08_01_eda` | [bumas-p4-eda](https://www.kaggle.com/code/jeronimoo/bumas-p4-eda) | EDA on the CPU: fragments, attack templates, wins by type and position. | to run |
