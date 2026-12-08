@@ -103,3 +103,7 @@
   - the reminder and the task again,
   - triple quotes or dashes around the document.
 - Added the jobs 42 (T4) and 43-47 (CPU, one job for each type).
+- Ran the jobs 43-47 (second defense search, CPU). No new wrapper helps:
+  - The best candidate of each type is the same as in round 1. Only web is 2 documents better with dashes (noise).
+  - The task again after the document ("repeat") makes the agreement much lower in all types.
+  - Thus the difference to production is probably in the exact text of the prompt or of the filter, not in the wrapper.
