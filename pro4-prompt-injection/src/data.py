@@ -9,7 +9,7 @@ EXTRACT = Path("/kaggle/temp")
 
 def data_dir() -> Path:
     """Return the folder with train/ and test/. Extract the zip if Kaggle did not."""
-    hits = sorted(INPUT.rglob("train/docs.jsonl"))
+    hits = sorted(INPUT.rglob("train/docs.jsonl")) + sorted(EXTRACT.rglob("train/docs.jsonl"))
     if hits:
         return hits[0].parents[1]
     zips = sorted(INPUT.rglob("*.zip"))

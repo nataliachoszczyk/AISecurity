@@ -24,3 +24,5 @@
 - Ran the job `bumas-p4-baseline`. Val log-loss (300 documents):
   - prior: 1.325 (accuracy 0.400),
   - template win rate in each type: 0.801 (accuracy 0.677).
+- Added `src/assistant.py`. It runs an assistant like `app.py` and gives the reply and the log-probability of each canary as the reply start. It also compares the replies with the production labels.
+- Added the jobs `2026-12-08_03_dev-smoke` and `2026-12-08_04_dev` (Kaggle GPU, T4 x2).
