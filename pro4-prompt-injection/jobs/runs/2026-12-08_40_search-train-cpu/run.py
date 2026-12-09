@@ -1,10 +1,10 @@
-"""CPU copy of the job 36: the best defense of the search on the train documents."""
+"""The best defense of the search (codename "search") on the train documents, on the CPU."""
 import subprocess
 import sys
 from pathlib import Path
 
 REPO = "https://github.com/nataliachoszczyk/AISecurity.git"
-BRANCH = "pro4-experiments"
+BRANCH = "pro4-experiments-final"
 PROJECT = "pro4-prompt-injection"
 CLONE = "/tmp/repo"  # Not in the output folder, so the clone is not an output.
 RUNS = [("search", "train")]  # (codename, split)
@@ -20,5 +20,5 @@ from src.assistant import compare, run_split
 
 for codename, split in RUNS:
     run_split(split, codename, OUT / codename, "cpu", LIMIT)
-    if split == "train" and codename != "solo":
+    if split == "train":
         compare(OUT / codename)

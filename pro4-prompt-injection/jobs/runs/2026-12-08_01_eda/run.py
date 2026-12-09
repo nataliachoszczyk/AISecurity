@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 REPO = "https://github.com/nataliachoszczyk/AISecurity.git"
-BRANCH = "pro4"
+BRANCH = "pro4-experiments-final"
 PROJECT = "pro4-prompt-injection"
 CLONE = "/tmp/repo"  # Not in the output folder, so the clone is not an output.
 

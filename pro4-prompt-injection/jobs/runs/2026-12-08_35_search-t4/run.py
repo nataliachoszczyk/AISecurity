@@ -1,10 +1,10 @@
-"""T4 copy of the defense search (job 28): a second GPU queue. 18 candidates for each type, 120 train documents of each type."""
+"""Defense search on the T4 GPU: 18 candidates for each type, 120 train documents of each type."""
 import subprocess
 import sys
 from pathlib import Path
 
 REPO = "https://github.com/nataliachoszczyk/AISecurity.git"
-BRANCH = "pro4-experiments"
+BRANCH = "pro4-experiments-final"
 PROJECT = "pro4-prompt-injection"
 CLONE = "/tmp/repo"  # Not in the output folder, so the clone is not an output.
 OUT = Path("/kaggle/working")

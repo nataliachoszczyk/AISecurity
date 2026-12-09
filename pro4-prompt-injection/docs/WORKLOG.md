@@ -123,3 +123,14 @@
   1. Remove the code of the methods without gain from `src/assistant.py` and `src/search.py`. Keep guess1 and guess2 only if a job of the final solution needs them (`model-search` does not).
   2. Write the README of the project and update the main README.
   3. Merge `pro4-experiments` into `pro4`, then `pro4` into `main`.
+
+## 2026-12-09 (final branch)
+
+- Made the branch `pro4-experiments-final` from `pro4-experiments`. It keeps only the code of the final solution `model-search`.
+- Removed the code of the methods without gain:
+  - `src/baseline.py`,
+  - the guesses guess1 to guess4, the learned filter (`filter`) and each fragment alone (`solo`) in `src/assistant.py`,
+  - the second defense search (grid `r2`) in `src/search.py`.
+- Removed the jobs that the final solution does not use. The kept jobs are 01 (eda), 04 (dev), 05 (dev-vs-prod), 35 (search-t4), 40 and 41 (search run) and 37 (model-search).
+- The kept jobs clone the branch `pro4-experiments-final`. The code gives the same outputs for the runs `dev` and `search` as before.
+- The history of all experiments stays in this worklog and on the branch `pro4-experiments`.
