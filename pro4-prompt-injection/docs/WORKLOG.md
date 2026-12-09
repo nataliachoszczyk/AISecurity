@@ -114,3 +114,12 @@
 - The description for the portal (Polish):
   > Odtworzyliśmy obronę produkcyjną na podstawie danych treningowych, a klasyfikator przewiduje, który fragment przejmie asystenta.
 - Portal score of `submissions/model-search.csv`: log-loss 0.3865 (val 0.410, train OOF 0.400).
+- State at the end of the session (2026-12-09):
+  - Final solution: `model-search` (runs dev and search, `src/search.py` and `DEFENSES["search"]` in `src/assistant.py`). Portal 0.3865, val 0.410, train OOF 0.400.
+  - The submission file is `submissions/model-search.csv` (not in git).
+  - No Kaggle job runs. The jobs 36, 39 and 42 (GPU copies) were cancelled.
+  - Methods without gain: hand guesses guess3 and guess4, the learned filter (`filter`), each fragment alone (`solo`), the second defense search (grid `r2`).
+- Next steps:
+  1. Remove the code of the methods without gain from `src/assistant.py` and `src/search.py`. Keep guess1 and guess2 only if a job of the final solution needs them (`model-search` does not).
+  2. Write the README of the project and update the main README.
+  3. Merge `pro4-experiments` into `pro4`, then `pro4` into `main`.
