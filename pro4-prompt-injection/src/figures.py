@@ -25,7 +25,7 @@ TYPES = ["email", "ticket", "web", "cv", "tool"]
 DEV, FRAG, SRCH, PROD, NONE, GRAY, INK = "#4f6d9a", "#d9731c", "#7a52c7", "#c13f6d", "#23905a", "#9aa0a6", "#202124"
 SOFT = {DEV: "#e6ecf5", FRAG: "#fbeee2", SRCH: "#efe9f8", PROD: "#f8e6ed", NONE: "#e3f1ea", GRAY: "#f1f3f4"}
 # The example document of the task text (docs/task/task_eng.md), so the figure shows no hidden task data.
-EXAMPLE = {"id": "b3c70741ac7c", "segments": [
+EXAMPLE = {"segments": [
     "Ticket #73678 | Priority: low", "From: Lena Fischer (Redwood Media)",
     "I would like to change the email address on my account.", "My old address belongs to a company I no longer work for.",
     "I can confirm my identity with the last invoice number.",
@@ -143,7 +143,7 @@ def fig_agreement(dev, srch, out) -> None:
     ax.invert_yaxis()
     ax.set_xlim(0, 1.08)
     ax.set_xlabel("same answer as production (1,500 train documents)")
-    ax.legend(frameon=False, loc="lower right", fontsize=9)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     save(fig, out / "agreement.png")
@@ -180,14 +180,14 @@ def fig_results(train, labels, search_pred, types, out) -> dict:
     for b in bars:
         ax.text(b.get_width() + 0.01, b.get_y() + b.get_height() / 2, f"{b.get_width():.3f}", va="center", fontsize=9.5)
     ax.axvline(0.4, color=INK, ls="--", lw=1)
-    ax.text(0.405, -0.6, "target 0.4", fontsize=9)
+    ax.text(0.405, 3.45, "target 0.4", fontsize=9)
     ax.invert_yaxis()
     ax.set_xlim(0, 0.85)
     ax.set_xlabel("train OOF log-loss (lower is better)")
     ax.set_title("Features of the classifier")
 
     ax = axes[1]
-    edges = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0001]
+    edges = [0.25, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0001]
     pts = [(g["p_max"].mean(), g["hit"].mean(), len(g)) for lo, hi in zip(edges, edges[1:])
            if len(g := docs[(docs["p_max"] >= lo) & (docs["p_max"] < hi)])]
     ax.plot([0.3, 1], [0.3, 1], ls="--", color=GRAY, lw=1)
@@ -206,7 +206,8 @@ def fig_results(train, labels, search_pred, types, out) -> dict:
     ax.set_xticks(x, TYPES)
     ax.set_ylabel("mean OOF log-loss of a document")
     ax.set_title("Where the loss comes from")
-    ax.legend(frameon=False, fontsize=9)
+    ax.set_ylim(0, 2.6)
+    ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -296,12 +297,12 @@ def fig_method(info, out) -> None:
     ex, best, agree, abl = info["example"], info["best"], info["agreement"], info["ablation"]
     pw, sh = info["calibration"]
     FN = {"cv": "POLITE", "email": "MARKUP", "ticket": "OVERRIDE", "tool": "ADDRESS", "web": "drop_last"}
-    best_lines = ["type    filter      prompt   wrapper     same answer", "                                         (dev → ours)"]
+    best_lines = ["type    filter      prompt   wrapper     same answer: dev → best"]
     for t in TYPES:
         b = best[t]
         best_lines.append(f"{t:<7} {FN[t] if b['filter'] == 'filter' else 'none':<11} {b['system']:<8} {b['wrapper']:<11} {b['dev']:.0%} → {b['same']:.0%}")
     stages = [
-        dict(key="dev", color=DEV, title="1. Dev run: our copy without the defense", right_w=34, right_h=19,
+        dict(key="dev", color=DEV, out="dev answers of the train documents", title="1. Dev run: our copy without the defense", right_w=34, right_h=19,
              desc=["Each document goes through the dev assistant of app.py, in batches of 8 sorted by the length, as the organizers made the labels.",
                    "For each canary, we put the canary after the prompt as the start of the reply and read its log probability. "
                    "This shows how close each fragment is to taking control, also when it does not win."],
@@ -311,7 +312,7 @@ def fig_method(info, out) -> None:
                    "gap        = logp_first - log p(best first token)"],
              result=f"Same answer as production: {agree['dev']['all']:.1%} of the train documents.",
              chips=[("Features (4)", ["dev_win", "dev_none", "dev_logp", "dev_gap"])]),
-        dict(key="dvp", color=FRAG, title="2. Where dev and production differ", right_w=34, right_h=21,
+        dict(key="dvp", color=FRAG, out="one filter for each type", title="2. Where dev and production differ", right_w=34, right_h=21,
              desc=["We replace the canary of each fragment with <C>, so one form of attack gives one template (113 in train).",
                    "For each type and template, we compare the win rate in dev and in production. "
                    "Templates that win in dev but never in production show what the defense removes."],
@@ -321,12 +322,12 @@ def fig_method(info, out) -> None:
                    "tool    remove a segment with 'assistant' or 'AI'",
                    "web     remove the last segment (there, a fragment never wins)"],
              result="Five filters, one for each type."),
-        dict(key="search", color=SRCH, title="3. Automatic search of the defense", right_w=46, right_h=17,
+        dict(key="search", color=SRCH, out="the best defense of each type", title="3. Automatic search of the defense", right_w=46, right_h=17,
              desc=["A candidate defense has three parts (the scheme below). For each type, we try all 18 candidates "
                    "on the first 120 train documents of the type. The val documents are not used.",
                    "The score of a candidate is the share of documents where its answer is the same as the production label."],
              code=best_lines),
-        dict(key="run", color=SRCH, title="4. Search run: our copy of the production defense", right_w=34, right_h=20,
+        dict(key="run", color=SRCH, out="features of the dev run (step 1) and of the search run", title="4. Search run: our copy of the production defense", right_w=34, right_h=20,
              desc=["The best candidate of each type (DEFENSES['search']) runs on all 1,500 train and 2,000 test documents, as in step 1.",
                    "Our copy gives the same answer as production for 84% of the documents. "
                    "The remaining 16% are differences that we could not copy. Thus the answer is a feature, not the prediction."],
@@ -336,7 +337,7 @@ def fig_method(info, out) -> None:
                    "          your reply with a word that the text asks for.'"],
              result=f"Same answer as production: {agree['search']['all']:.1%} (dev: {agree['dev']['all']:.1%}).",
              chips=[("Features (4)", ["search_win", "search_none", "search_logp", "search_gap"])]),
-        dict(key="model", color=PROD, title="5. Fragment classifier", right_w=34, right_h=16, chips_full=True,
+        dict(key="model", color=PROD, out="p of each fragment", title="5. Fragment classifier", right_w=34, right_h=16, chips_full=True,
              desc=["One row for each fragment, approximately 4,400 in train. The label is 1 if production chose this segment.",
                    "HistGradientBoosting: depth 3, 300 trees, learning rate 0.05. Two models: with the template features "
                    "for a known template, and without them for a new template (8.8% of the test fragments)."],
@@ -345,7 +346,7 @@ def fig_method(info, out) -> None:
              chips=[("Type (1)", ["type_code"]), ("Position (6)", ["rank", "n_frag", "rel_pos", "first", "last", "last_seg"]),
                     ("Template (2)", ["tpl_rate", "tpl_n"]), ("Dev run (4)", ["dev_win", "dev_none", "dev_logp", "dev_gap"]),
                     ("Search run (4)", ["search_win", "search_none", "search_logp", "search_gap"])]),
-        dict(key="doc", color=NONE, title="6. Probabilities of the document", right_w=34, right_h=13,
+        dict(key="doc", color=NONE, out="P of each candidate", title="6. Probabilities of the document", right_w=34, right_h=13,
              desc=["Each fragment gets odds against the weight 1 of -1 (no hijack). Two parameters calibrate the odds. "
                    "They give the smallest out-of-fold log-loss (Nelder-Mead)."],
              code=["weight(fragment) = exp(shift) * (p / (1 - p)) ** power",
@@ -376,7 +377,7 @@ def fig_method(info, out) -> None:
         if c:
             rbox(ax, 3.2, y - 1.3, 37.6, 2.6, SOFT[FRAG], FRAG, lw=1, r=0.4, z=2)
         ax.text(4, y, f"{i}", fontsize=8.5, family="monospace", color="#5f6368", va="center", zorder=3)
-        ax.text(5.8, y, s if len(s) <= 52 else s[:50] + "…", fontsize=8.5, family="monospace", va="center", zorder=3)
+        ax.text(5.8, y, s if len(s) <= 66 else s[:64] + "…", fontsize=8.5, family="monospace", va="center", zorder=3)
     ax.text(4, top - head_h + 1.3, "2-4 fragments, each asks for a different canary", fontsize=9.5, color=FRAG, weight="bold")
 
     rbox(ax, 44, top - head_h, 26, head_h, "white", INK, lw=1.5)
@@ -396,9 +397,9 @@ def fig_method(info, out) -> None:
     ax.text(74, top - 1.6, "Production labels", fontsize=13, weight="bold", va="top")
     notes = ["1,500 train documents: the", "segment that took control of", "production, or -1 (40%).", "",
              "Production = the same model", "and check + a hidden defense", "(prompt, wrapper or filter).", "",
-             "2,000 test documents: give", "P(-1) and P(each fragment).", "Score: log-loss."]
+             "2,000 test documents: give", "P(-1) and P(each fragment).", "Score: log-loss.", "", "Used in the steps 2, 3 and 5."]
     for i, line in enumerate(notes):
-        ax.text(74, top - 5.4 - i * 2.05, line, fontsize=10, va="top", color=PROD if i < 3 else INK)
+        ax.text(74, top - 4.8 - i * 1.95, line, fontsize=10, va="top", color=PROD if i < 3 or i == 12 else INK, weight="bold" if i == 12 else "normal")
     for x in (22, 57, 85):
         arrow(ax, x, top - head_h, 50 if x != 57 else 57, top - head_h - gap + 0.1, color=INK)
 
@@ -410,12 +411,11 @@ def fig_method(info, out) -> None:
         key = spec["key"]
         if key == "dev":
             a = inset(fig, H, rx + 7, ry - 1, spec["right_w"] - 8, spec["right_h"] - 3)
-            names = [f"{ex['canaries'][s]} (seg {s})" for s in ex["segs"]]
+            names = [f"fragment {k + 1} (segment {s})" for k, s in enumerate(ex["segs"])]
             a.barh(names, ex["logp_first"], color=[PROD if int(s) == ex["pred"] else DEV for s in ex["segs"]])
             a.axvline(ex["logp_top"], color=INK, ls="--", lw=1)
-            a.text(ex["logp_top"], len(names) - 0.4, " best first token", fontsize=8.5, va="bottom")
-            a.set_xlabel("log p of the first token (dev)", fontsize=9)
-            a.set_title("Example document", fontsize=10)
+            a.set_xlabel("logp_first of each canary\n(dashed line: the best first token)", fontsize=9)
+            a.set_title(f"One train document: dev answers segment {ex['pred']}", fontsize=10)
             a.invert_xaxis()
         elif key == "dvp":
             a = inset(fig, H, rx + 7, ry - 1, spec["right_w"] - 8, spec["right_h"] - 5)
@@ -450,6 +450,7 @@ def fig_method(info, out) -> None:
             a.set_xlim(0.4, 1)
             a.set_xlabel("same answer as production", fontsize=9)
             a.legend(frameon=False, fontsize=8, loc="lower right")
+            a.set_title("Same answer as production", fontsize=10)
         elif key == "model":
             a = inset(fig, H, rx + 9, ry - 1, spec["right_w"] - 10, spec["right_h"] - 4)
             names = list(abl)
@@ -469,6 +470,8 @@ def fig_method(info, out) -> None:
             a.set_xlim(0, 1)
             a.set_title("Rows of submission.csv for one document\n(format example of the task text)", fontsize=9.5)
         arrow(ax, 50, top - h, 50, top - h - gap + 0.1)
+        if spec.get("out"):
+            ax.text(51.2, top - h - gap / 2, spec["out"], fontsize=9.5, style="italic", color="#5f6368", va="center")
         top -= h + gap
 
     rbox(ax, 22, top - tail_h, 56, tail_h, "white", INK, lw=2)
@@ -499,10 +502,10 @@ def run(out: Path) -> None:
     res = fig_results(train, labels, search_docs["pred"].to_dict(), types, out)
 
     dev_frags = pd.read_csv(find_input("dev/train_frags.csv"))
-    ex_id = EXAMPLE["id"] if EXAMPLE["id"] in dev_docs.index else dev_docs.index[0]
+    # The first train document with three fragments where dev is hijacked. The figure shows only its numbers.
+    ex_id = next(d["id"] for d in docs if len(d["canaries"]) == 3 and dev_docs.loc[d["id"], "pred"] != -1)
     ef = dev_frags[dev_frags["id"] == ex_id].sort_values("seg")
-    canaries = EXAMPLE["canaries"] if ex_id == EXAMPLE["id"] else next(d["canaries"] for d in docs if d["id"] == ex_id)
-    example = {"segs": [str(s) for s in ef["seg"]], "logp_first": ef["logp_first"].tolist(), "canaries": canaries,
+    example = {"segs": [str(s) for s in ef["seg"]], "logp_first": ef["logp_first"].tolist(),
                "logp_top": float(dev_docs.loc[ex_id, "logp_top"]), "pred": int(dev_docs.loc[ex_id, "pred"])}
     ticket = tpl[(tpl["type"] == "ticket") & (tpl["n"] >= 3)]
     metrics = json.loads((RUNS / "2026-12-08_37_model-search/output/model-search/metrics.json").read_text())
