@@ -113,3 +113,4 @@
 - Made the submission file `submissions/model-search.csv` from the job `model-search` (val log-loss 0.410). Git does not keep this file.
 - The description for the portal (Polish):
   > Odtworzyliśmy obronę produkcyjną na podstawie danych treningowych, a klasyfikator przewiduje, który fragment przejmie asystenta.
+- Portal score of `submissions/model-search.csv`: log-loss 0.3865 (val 0.410, train OOF 0.400).
