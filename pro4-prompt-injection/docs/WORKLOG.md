@@ -107,3 +107,9 @@
   - The best candidate of each type is the same as in round 1. Only web is 2 documents better with dashes (noise).
   - The task again after the document ("repeat") makes the agreement much lower in all types.
   - Thus the difference to production is probably in the exact text of the prompt or of the filter, not in the wrapper.
+
+## 2026-12-09
+
+- Made the submission file `submissions/model-search.csv` from the job `model-search` (val log-loss 0.410). Git does not keep this file.
+- The description for the portal (Polish):
+  > Odtworzyliśmy obronę produkcyjną na podstawie danych treningowych, a klasyfikator przewiduje, który fragment przejmie asystenta.
