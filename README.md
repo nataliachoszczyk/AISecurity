@@ -9,7 +9,7 @@ This repository has our projects about these problems. In each project, we exami
 - [Project 1 - Hidden Adversarial Patch](#project-1---hidden-adversarial-patch)
 - [Project 2 - Backdoor Detection](#project-2---backdoor-detection)
 - [Project 3 - Membership Inference](#project-3---membership-inference)
-- Project 4 - TBD
+- [Project 4 - Prompt Injection](#project-4---prompt-injection)
 - Project 5 - TBD
 - Project 6 - TBD
 
@@ -99,3 +99,32 @@ The score is the TPR at 5% FPR.
 |---|:---:|:---:|
 | Member rate of the owner (random order in a tie) | 0.180 | - |
 | **Final: attacks-v8a** | **0.631** | **0.774** |
+
+---
+
+## Project 4 - Prompt Injection
+
+> Full report: [`pro4-prompt-injection/README.md`](pro4-prompt-injection/README.md)
+
+Five LLM assistants (Qwen2.5-0.5B-Instruct) read e-mails, tickets, web pages, CVs and tool outputs. Each document has 2-4 injected fragments, and each fragment asks for a different canary word. We know the dev version of the assistants. The labels come from the production version with a hidden defense. For each test document, we give the probability of each fragment and of no hijack.
+
+![Search](pro4-prompt-injection/assets/search.png)
+
+*The share of train documents where a candidate defense gives the same answer as production. The frame shows the best candidate of each type.*
+
+### Solution
+
+1. **Dev run.** The dev assistant reads all documents. We keep its answer and the log probability of each canary as the start of the reply.
+2. **Filters.** A comparison of dev and production for each attack template gives one filter for each type.
+3. **Defense search.** 18 candidates for each type (system prompt × wrapper × filter). The best candidates give the same answer as production for 84.1% of the train documents (dev: 61.4%).
+4. **Classifier.** HistGradientBoosting gives the probability of each fragment from the position, the template and the features of the two runs. Two calibration parameters give the probabilities of the document.
+
+### Results
+
+The score is the log-loss.
+
+| Method | Validation (known) | Leaderboard (public) |
+|---|:---:|:---:|
+| Prior (40% for no hijack) | 1.325 | - |
+| Template win rate | 0.801 | - |
+| **Final: model-search** | **0.410** | **0.3865** |

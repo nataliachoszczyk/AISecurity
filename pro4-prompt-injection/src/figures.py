@@ -354,12 +354,12 @@ def fig_method(info, out) -> None:
                    "P(candidate)     = weight / sum of the weights",
                    f"final model: power = {pw:.2f}, shift = {sh:.2f}"]),
     ]
-    head_h, gap, tail_h = 31, 3.2, 7
+    head_h, head_gap, gap, tail_h = 31, 5.5, 3.2, 7
     probe = plt.figure()
     pax = probe.add_axes([0, 0, 1, 1])
     heights = [stage_layout(pax, 100, s, draw=False) for s in stages]
     plt.close(probe)
-    H = head_h + gap + sum(heights) + gap * len(stages) + tail_h + 2
+    H = head_h + head_gap + sum(heights) + gap * len(stages) + tail_h + 2
     fig = plt.figure(figsize=(14, H * 0.14))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 100)
@@ -400,11 +400,15 @@ def fig_method(info, out) -> None:
              "2,000 test documents: give", "P(-1) and P(each fragment).", "Score: log-loss.", "", "Used in the steps 2, 3 and 5."]
     for i, line in enumerate(notes):
         ax.text(74, top - 4.8 - i * 1.95, line, fontsize=10, va="top", color=PROD if i < 3 or i == 12 else INK, weight="bold" if i == 12 else "normal")
+    # One bus line joins the three inputs, so one straight arrow goes down to step 1.
+    bus = top - head_h - head_gap * 0.45
     for x in (22, 57, 85):
-        arrow(ax, x, top - head_h, 50 if x != 57 else 57, top - head_h - gap + 0.1, color=INK)
+        ax.plot([x, x], [top - head_h, bus], color=INK, lw=1.4, solid_capstyle="round", zorder=5)
+    ax.plot([22, 85], [bus, bus], color=INK, lw=1.4, solid_capstyle="round", zorder=5)
+    arrow(ax, 50, bus, 50, top - head_h - head_gap + 0.1)
 
     # Steps
-    top = top - head_h - gap
+    top = top - head_h - head_gap
     for spec, h in zip(stages, heights):
         stage_layout(ax, top, spec)
         rx, ry = 96 - spec["right_w"], top - 4.5
