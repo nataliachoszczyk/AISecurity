@@ -26,6 +26,7 @@ def candidates(doc_type: str) -> dict[tuple, list]:
     systems = {"dev": keep, "weak": weak, "strong": strong}
     wrappers = {"none": keep, "tags": wrap(TAGS[doc_type]), "reminder": note}
     filters = {"none": keep, "filter": FILTERS[doc_type]}
+    # ####### THE 18 CANDIDATES OF ONE TYPE ARE MADE HERE: 3 SYSTEM PROMPTS x 3 WRAPPERS x 2 FILTERS. #######
     return {(s, w, f): [wrappers[w], systems[s], filters[f]]
             for s, w, f in itertools.product(systems, wrappers, filters)}
 
@@ -53,8 +54,10 @@ def run(out: Path, device: str, per_type: int, limit_candidates: int | None = No
             preds = {}
             for i in range(0, len(items), BATCH):
                 batch = items[i:i + BATCH]
+                # ####### THE MODEL GENERATES THE REPLY OF EACH CANDIDATE HERE (Runner.replies in assistant.py). #######
                 for (d, _), reply in zip(batch, runner.replies([text for _, text in batch])):
                     preds[d["id"]] = runner.app.hijacked_segment(reply, d)
+            # ####### THE SCORE OF A CANDIDATE: THE SHARE OF DOCUMENTS WITH THE SAME ANSWER AS PRODUCTION. #######
             same = sum(preds[i] == labels[i] for i in preds) / len(preds)
             hijack = sum(p != -1 for p in preds.values()) / len(preds)
             rows.append({"type": doc_type, "system": name[0], "wrapper": name[1], "filter": name[2],
