@@ -150,8 +150,6 @@ The val split has only 300 documents, so its score has more noise. The train OOF
 
 | Method | Val log-loss | Train OOF log-loss | Val accuracy | Leaderboard (public) |
 |---|:---:|:---:|:---:|:---:|
-| prior (no model) | 1.325 | - | 0.400 | - |
-| template win rate (no model) | 0.801 | - | 0.677 | - |
-| **Final: model-search** | **0.410** | **0.400** | **0.847** | **0.3865** |
+| model-search | 0.410 | 0.400 | 0.847 | 0.3865 |
 
 The leaderboard score is a little better than val and train OOF. This difference is in the noise of 300 val documents.
