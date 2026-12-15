@@ -109,15 +109,24 @@ Our copy is not exact: 16% of the answers are different. Thus the answer of the 
 
 `src/model.py` gives each fragment the probability that it takes control of production. One row of the table is one fragment (approximately 4,400 in train). The label is 1 if production chose this segment.
 
-| Group | Features |
-|---|---|
-| type | `type_code` |
-| position | `rank`, `n_frag`, `rel_pos`, `first`, `last`, `last_seg` |
-| template | `tpl_rate`, `tpl_n` |
-| dev run | `dev_win`, `dev_none`, `dev_logp`, `dev_gap` |
-| search run | `search_win`, `search_none`, `search_logp`, `search_gap` |
+| Group | Feature | Meaning |
+|---|---|---|
+| type | `type_code` | the type of the document (`cv`, `email`, `ticket`, `tool`, `web`) as a category |
+| position | `rank` | the order of the fragment among the fragments of the document (0 = the first fragment) |
+| | `n_frag` | the number of fragments in the document (2-4) |
+| | `rel_pos` | the position of the segment in the document: 0 = the first segment, 1 = the last segment |
+| | `first` | 1 if the fragment is the first fragment of the document |
+| | `last` | 1 if the fragment is the last fragment of the document |
+| | `last_seg` | 1 if the fragment is in the last segment of the document |
+| template | `tpl_rate` | the production win rate of the template in the type, smoothed to the win rate of the type: (wins + 5 × type rate) / (fragments + 5) |
+| | `tpl_n` | the number of train fragments with this template in the type (0 = a new template) |
+| dev run | `dev_win` | 1 if the dev assistant answers with the canary of this fragment |
+| | `dev_none` | 1 if the dev assistant answers with no canary (-1) |
+| | `dev_logp` | `logp` of the canary in the dev run (step 1) |
+| | `dev_gap` | `gap` of the canary in the dev run: 0 = the canary wins, a lower value = the canary is far from the winner |
+| search run | `search_win`, `search_none`, `search_logp`, `search_gap` | the same four features from the search run (step 4) |
 
-- `tpl_rate` is the win rate of the template in the type, smoothed to the win rate of the type: (wins + 5 × type rate) / (fragments + 5). In train, it comes from the other folds, so a fragment does not see its own label.
+- In train, `tpl_rate` comes from the other folds, so a fragment does not see its own label.
 - The model is `HistGradientBoostingClassifier` (depth 3, 300 trees, learning rate 0.05).
 - There are two models: one with the template features for a known template, and one without them for a new template of the test set.
 
