@@ -153,9 +153,9 @@ The val split has only 300 documents, so its score has more noise. The train OOF
 
 ## Results
 
-![Results](assets/results.png)
+<img src="assets/results.png" alt="Results" width="600">
 
-*Left: the train OOF log-loss with different feature groups. The search run gives the largest gain. Middle: the calibration. Each dot is a group of documents with a similar largest probability. On the diagonal, a probability of 80% is correct in 80% of the documents. Right: the mean log-loss of a document. When our copy gives the same answer as production, a document costs approximately 0.17. When it does not, a document costs approximately 1.6. These 16% of the documents give 65% of the total loss.*
+*The train OOF log-loss with different feature groups. The search run gives the largest gain.*
 
 | Method | Val log-loss | Train OOF log-loss | Val accuracy | Leaderboard (public) |
 |---|:---:|:---:|:---:|:---:|

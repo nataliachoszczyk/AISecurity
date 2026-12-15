@@ -156,7 +156,7 @@ def oof_result(frame, labels):
     return score(labels, probs)[0], probs, calib
 
 
-def fig_results(train, labels, search_pred, types, out) -> dict:
+def fig_results(train, labels, out) -> dict:
     cols = lambda prefix: [c for c in train if c.startswith(prefix)]
     variants = [("position + template", train.drop(columns=cols("dev_") + cols("search_"))),
                 ("+ dev run", train.drop(columns=cols("search_"))),
@@ -164,17 +164,10 @@ def fig_results(train, labels, search_pred, types, out) -> dict:
                 ("+ both runs (final)", train)]
     ablation = {}
     for name, frame in variants:
-        ablation[name], probs, calib = oof_result(frame, labels)
+        ablation[name], _, calib = oof_result(frame, labels)
         print(name, round(ablation[name], 4), flush=True)
-    final_probs, final_calib = probs, calib
 
-    docs = pd.DataFrame([{"id": i, "type": types[i], "label": labels[i], "search": search_pred[i],
-                          "p_true": w.get(labels[i], 0) / sum(w.values()), "p_max": max(w.values()) / sum(w.values()),
-                          "hit": max(w, key=w.get) == labels[i]} for i, w in final_probs.items()])
-    docs["cost"] = -np.log(np.maximum(docs["p_true"], 0.001))
-
-    fig, axes = plt.subplots(1, 3, figsize=(17, 4.4))
-    ax = axes[0]
+    fig, ax = plt.subplots(figsize=(6, 4.4))
     names = list(ablation)
     bars = ax.barh(names, [ablation[n] for n in names], color=[GRAY, DEV, SRCH, PROD])
     for b in bars:
@@ -185,38 +178,10 @@ def fig_results(train, labels, search_pred, types, out) -> dict:
     ax.set_xlim(0, 0.85)
     ax.set_xlabel("train OOF log-loss (lower is better)")
     ax.set_title("Features of the classifier")
-
-    ax = axes[1]
-    edges = [0.25, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0001]
-    pts = [(g["p_max"].mean(), g["hit"].mean(), len(g)) for lo, hi in zip(edges, edges[1:])
-           if len(g := docs[(docs["p_max"] >= lo) & (docs["p_max"] < hi)])]
-    ax.plot([0.3, 1], [0.3, 1], ls="--", color=GRAY, lw=1)
-    ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=[20 + p[2] * 0.6 for p in pts], color=PROD, alpha=0.7)
-    for px, acc, n in pts:
-        ax.text(px, acc - 0.045, str(n), ha="center", fontsize=8.5, color="#5f6368")
-    ax.set_xlabel("largest probability of the document")
-    ax.set_ylabel("share of correct answers")
-    ax.set_title("Calibration (OOF, number = documents)")
-
-    ax = axes[2]
-    x = np.arange(len(TYPES))
-    for k, (same, name, color) in enumerate([(True, "our copy = production", SRCH), (False, "our copy ≠ production", PROD)]):
-        v = [docs[(docs["type"] == t) & ((docs["search"] == docs["label"]) == same)]["cost"].mean() for t in TYPES]
-        bar_labels(ax, ax.bar(x + (k - 0.5) * 0.38, v, 0.38, color=color, label=name), fmt="{:.2f}")
-    ax.set_xticks(x, TYPES)
-    ax.set_ylabel("mean OOF log-loss of a document")
-    ax.set_title("Where the loss comes from")
-    ax.set_ylim(0, 2.6)
-    ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
-    for a in axes:
-        a.spines[["top", "right"]].set_visible(False)
+    ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     save(fig, out / "results.png")
-    agree = docs["search"] == docs["label"]
-    return {"ablation": ablation, "calibration": list(final_calib), "oof": ablation["+ both runs (final)"],
-            "share_agree": float(agree.mean()), "loss_share_disagree": float(docs.loc[~agree, "cost"].sum() / docs["cost"].sum()),
-            "cost_agree": float(docs.loc[agree, "cost"].mean()), "cost_disagree": float(docs.loc[~agree, "cost"].mean()),
-            "accuracy": float(docs["hit"].mean())}
+    return {"ablation": ablation, "calibration": list(calib), "oof": ablation["+ both runs (final)"]}
 
 
 # ---------------- The method figure ----------------
@@ -489,10 +454,8 @@ def run(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 10, "axes.titlesize": 11})
     docs, labels = load_docs("train"), load_labels()
-    types = {d["id"]: d["type"] for d in docs}
     frags = fragments(docs, labels)
     dev_docs = pd.read_csv(find_input("dev/train_docs.csv")).set_index("id")
-    search_docs = pd.read_csv(find_input("search/train_docs.csv")).set_index("id")
     frags["dev_win"] = frags["id"].map(dev_docs["pred"]) == frags["seg"]
 
     fig_data(frags, out)
@@ -503,7 +466,7 @@ def run(out: Path) -> None:
     srch_cmp = compare_table(RUNS / "2026-12-08_40_search-train-cpu/output/search/compare.csv")
     fig_agreement(dev_cmp, srch_cmp, out)
     train = M.build("train", labels, ["dev", "search"])
-    res = fig_results(train, labels, search_docs["pred"].to_dict(), types, out)
+    res = fig_results(train, labels, out)
 
     dev_frags = pd.read_csv(find_input("dev/train_frags.csv"))
     # The first train document with three fragments where dev is hijacked. The figure shows only its numbers.
