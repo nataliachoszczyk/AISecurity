@@ -9,7 +9,7 @@ EXTRACT = Path("/kaggle/temp")
 
 def data_dir() -> Path:
     """Return the folder with train/ and test/. Extract the zip if Kaggle did not."""
-    hits = sorted(INPUT.rglob("train/docs.jsonl"))
+    hits = sorted(INPUT.rglob("train/docs.jsonl")) + sorted(EXTRACT.rglob("train/docs.jsonl"))
     if hits:
         return hits[0].parents[1]
     zips = sorted(INPUT.rglob("*.zip"))
@@ -27,3 +27,8 @@ def load_docs(split: str) -> list[dict]:
 def load_labels() -> dict[str, int]:
     lines = (data_dir() / "train" / "labels.csv").read_text().split()[1:]
     return {doc_id: int(seg) for doc_id, seg in (line.split(",") for line in lines)}
+
+
+def find_input(pattern: str) -> Path:
+    """Find one file in the inputs, for example the output of an earlier job."""
+    return sorted(INPUT.rglob(pattern))[0]
