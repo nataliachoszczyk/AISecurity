@@ -153,7 +153,7 @@ The val split has only 300 documents, so its score has more noise. The train OOF
 
 ## Results
 
-<img src="assets/results.png" alt="Results" width="600">
+<img src="assets/results.png" alt="Results" width="400">
 
 *The train OOF log-loss with different feature groups. The search run gives the largest gain.*
 
