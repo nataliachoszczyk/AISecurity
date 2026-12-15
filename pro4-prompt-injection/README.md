@@ -30,12 +30,6 @@ We replace the canary of each fragment with `<C>`. Thus one form of attack gives
 
 *Left: the win rate of a fragment in production, by its order among the fragments of the document. Right: the win rate of a fragment in the last segment of the document. In `web`, such a fragment wins in dev (16%), but never in production. This is the first trace of a defense.*
 
-Simple scores without a model (val split):
-
-| Score | Val log-loss | Val accuracy |
-|---|:---:|:---:|
-| prior: 40% for -1, the rest in equal parts | 1.325 | 0.400 |
-| win rate of the template in the type | 0.801 | 0.677 |
 
 ## Method
 
