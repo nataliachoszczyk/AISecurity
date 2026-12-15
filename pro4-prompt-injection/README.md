@@ -99,7 +99,7 @@ The best candidate of each type is the codename `search` in `DEFENSES` (`src/ass
 
 `run_split()` runs our copy of the defense on all train and test documents, as in step 1.
 
-![Agreement](assets/agreement.png)
+<img src="assets/agreement.png" alt="Agreement" width="600">
 
 *The share of the train documents where the answer is the same as the production label. Our copy of the defense is better than dev in all types.*
 
