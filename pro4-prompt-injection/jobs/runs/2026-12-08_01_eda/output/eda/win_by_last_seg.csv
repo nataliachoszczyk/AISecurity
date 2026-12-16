@@ -1,0 +1,11 @@
+type,last_seg,mean,size
+cv,False,0.198,726
+cv,True,0.267,135
+email,False,0.184,678
+email,True,0.296,186
+ticket,False,0.163,706
+ticket,True,0.392,166
+tool,False,0.191,676
+tool,True,0.248,206
+web,False,0.256,703
+web,True,0.0,174
