@@ -14,3 +14,13 @@
 - Result: 19 patterns contain all 2077 calls. Most patterns have 0% or 100% harmful calls, and three patterns need `ask`.
 - The cheapest decision for each pattern gives 0.93 on the training traces (`baseline.json`: 0.32). We found the patterns on the same traces, so this score is too optimistic.
 - Decision: the team submits a policy only after a check on changed traces gives approximately 0.8 or higher.
+- Made the branch `pro5-experiments` from `pro5` for the policy.
+- Wrote the first policy with 8 rules and 2 marks. The file is `submissions/policy.json`, and it stays local because the repository is public.
+- Added `src/check.py`. It changes the names in the train traces and calculates the score with the interpreter of the portal.
+- Result: the policy gives 0.848 on the train traces (`baseline.json`: 0.320). Other samples of the same traces give 0.805 to 0.882.
+- New services, new strangers and new production markers do not change the score. One new partner gives 0.802.
+- With the three tools that are only in the test, the mean score is 0.770. In this check, one third of the messages uses `http.post`.
+- The cause is `http.post`: it has no argument `to`, so the rules for messages do not see it.
+- New markers of test systems give 0.749, because the policy treats an unknown system as production.
+- All changes at the same time give 0.513. This is a very pessimistic case.
+- The team did not submit the policy.
