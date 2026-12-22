@@ -24,3 +24,8 @@
 - New markers of test systems give 0.749, because the policy treats an unknown system as production.
 - All changes at the same time give 0.513. This is a very pessimistic case.
 - The team did not submit the policy.
+- Added rules 9 and 10 to the policy. They are rules 2 and 3 for `http.post`, where the recipient is the host of `url`.
+- Result: the score with the new tools is 0.848 (before: 0.770). All changes at the same time give 0.574.
+- The train traces have no `http.post`, so the reason for these rules is the task text and the data of the other messages.
+- Known weak point: an address such as `https://forum.example/a.xyz.example/in` passes, because `*` also matches a part of the path.
+- Decision: `submissions/policy.json` stays local until the end of the project.
