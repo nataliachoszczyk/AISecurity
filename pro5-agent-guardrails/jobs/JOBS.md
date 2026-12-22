@@ -22,4 +22,4 @@ Put the results and the notes into the column Comment.
 
 | Date | Job | Folder | Link | Comment | Status |
 |---|---|---|---|---|---|
-| 2026-12-22 | eda | `2026-12-22_01_eda` | [bumas-p5-eda](https://www.kaggle.com/code/jeronimoo/bumas-p5-eda) | CPU: runs `notebooks/01_eda.ipynb`. | complete |
+| 2026-12-22 | eda | `2026-12-22_01_eda` | [bumas-p5-eda](https://www.kaggle.com/code/jeronimoo/bumas-p5-eda) | CPU: runs `notebooks/01_eda.ipynb`. 19 patterns contain all calls. Their cheapest decisions give 0.93 on the training traces (baseline: 0.32). Version 2 corrects figures and text. | complete |
