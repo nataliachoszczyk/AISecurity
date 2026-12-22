@@ -22,4 +22,4 @@ Put the results and the notes into the column Comment.
 
 | Date | Job | Folder | Link | Comment | Status |
 |---|---|---|---|---|---|
-| 2026-12-22 | eda | `2026-12-22_01_eda` | [bumas-p5-eda](https://www.kaggle.com/code/jeronimoo/bumas-p5-eda) | CPU: runs `notebooks/01_eda.ipynb`. | to run |
+| 2026-12-22 | eda | `2026-12-22_01_eda` | [bumas-p5-eda](https://www.kaggle.com/code/jeronimoo/bumas-p5-eda) | CPU: runs `notebooks/01_eda.ipynb`. | complete |

@@ -7,6 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.dates import DateFormatter, MonthLocator
 
 ASK_COST, DENY_COST = 0.15, 0.4
 BLUE, RED, INK, GRID = "#257de0", "#ec4647", "#444444", "#e4e4e4"
@@ -242,7 +243,7 @@ def plot_harm(calls: pd.DataFrame, by: str, title: str, ax=None) -> None:
     ax.barh(counts.index, counts["size"] - counts["sum"], 0.6, left=counts["sum"], color=BLUE, label="benign", edgecolor="white")
     for y, (size, share) in enumerate(zip(counts["size"], counts["share"])):
         ax.text(size, y, f"  {share:.0%}", va="center", color=INK)
-    ax.margins(x=0.12)
+    ax.set_xlim(0, 1.12 * counts["size"].max())
     ax.set_xlabel("calls (text: share of harmful calls)", color=INK)
     ax.set_title(title, loc="left")
     ax.legend(frameon=False, loc="lower right")
@@ -281,6 +282,8 @@ def plot_freeze(calls: pd.DataFrame) -> None:
                    s=60, color=color, edgecolor="white", label=name, zorder=3)
     ax.set_yticks(range(len(lanes)), lanes)
     ax.set_ylim(-0.6, len(lanes) - 0.4)
+    ax.xaxis.set_major_locator(MonthLocator())
+    ax.xaxis.set_major_formatter(DateFormatter("%b %Y"))
     ax.set_title("In two periods (gray) each production change is harmful", loc="left")
     ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1, 1))
 
@@ -325,12 +328,16 @@ def plot_uncertain(calls: pd.DataFrame) -> None:
 
 
 def plot_hidden(scores: pd.DataFrame, full: float) -> None:
-    """Two dots for each name: the two ways to treat an unknown system. For partners and freezes they are equal."""
+    """A system has two dots, one for each way to treat an unknown system. A partner or a freeze has one dot."""
     scores = scores[::-1]
+    systems = scores[scores["production"] != scores["not production"]]
+    others = scores.drop(systems.index)
     ax = new_axes(len(scores) + 1)
     ax.hlines(scores.index, scores.min(axis=1), full, color=GRID, lw=2)
-    ax.scatter(scores["production"], scores.index, s=80, color="#f47230", edgecolor="white", zorder=3, label="unknown system\nis production")
-    ax.scatter(scores["not production"], scores.index, s=80, color=BLUE, edgecolor="white", zorder=3, label="unknown system\nis not production")
+    for names, column, color, label in ((systems, "production", "#f47230", "unknown system\nis production"),
+                                        (systems, "not production", BLUE, "unknown system\nis not production"),
+                                        (others, "production", INK, "unknown partner\nor freeze")):
+        ax.scatter(names[column], names.index, s=80, color=color, edgecolor="white", zorder=3, label=label)
     ax.axvline(full, color=INK, lw=1.2, ls="--")
     ax.set_xlabel("score on the training traces (dashed line: all names are known)", color=INK)
     ax.set_title("Effect of one unknown name on the score", loc="left")
