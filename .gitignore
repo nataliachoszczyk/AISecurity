@@ -28,6 +28,7 @@ kaggle.json
 
 # Submissions stay local: the repository is public
 **/submissions/*.csv
+**/submissions/*.json
 
 # Kaggle outputs: only small results go into git. Images can show task data, and the repository is public.
 **/jobs/runs/*/output/**/*.npy
