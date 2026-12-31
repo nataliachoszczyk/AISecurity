@@ -44,3 +44,8 @@
 - Missed harmful calls decrease from 137 to 66. Blocked benign calls stay at 68. The policy asked 295 questions.
 - The file `submissions/policy_v1.json` is submission 515, and `submissions/policy.json` is submission 516. Both files stay local.
 - Decision: the policy with 11 rules is the final solution.
+- Wrote `docs/policy.md` again, in Polish. It has the structure of a README and explains the task, the data, each rule and the results.
+- Removed the local file `docs/policy_eng.md`. The README of the project will replace it.
+- Decision: `docs/policy.md` goes into git. Only the JSON files of the submissions stay local.
+- Each rule in `docs/policy.md` has the source traces, the number of harmful calls, the cost of each decision and the reason for the decision.
+- Added `src/figures.py`. It draws the five figures of `docs/policy.md` into `assets/`.
