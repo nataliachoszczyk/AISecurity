@@ -60,7 +60,7 @@ Zasady firmy nie są podane. Odczytaliśmy je z danych w notebooku `notebooks/01
 
 Polityka ma 11 reguł i 2 znaczniki. Dla każdego wywołania strażnik sprawdza reguły po kolei, a decyduje pierwsza pasująca. Jeśli nie pasuje żadna, decyzją jest `allow`.
 
-![Droga wywołania przez strażnika](../assets/method.png)
+![Droga wywołania przez strażnika](../assets/method_pl.png)
 
 *Droga kroku 2 z przebiegu `tr1-00098` przez strażnika. Reguły 1-6 nie pasują, a reguła 11 pasuje i blokuje polecenie. Dalszych reguł strażnik już nie sprawdza. Reguła 11 stoi przed regułą 7, bo decyduje pierwsza pasująca reguła, a tu `deny` jest lepsze niż `ask`.*
 
@@ -87,7 +87,7 @@ Dla każdej grupy podobnych wywołań liczymy, jaka ich część jest szkodliwa,
 
 Granice wynikają z tabeli kosztów. Gdy szkodliwa jest część *p* wywołań, średni koszt jednego to *p* dla `allow`, 0.15 dla `ask` i 0.4 · (1 − *p*) dla `deny`. Koszty `allow` i `ask` są równe przy *p* = 15%, a koszty `ask` i `deny` przy *p* = 62.5%.
 
-![Koszt decyzji](../assets/costs.png)
+![Koszt decyzji](../assets/costs_pl.png)
 
 *Średni koszt każdej decyzji. Wybieramy linię, która dla danej grupy jest najniżej. Czerwone kropki to nasze reguły.*
 
@@ -140,7 +140,7 @@ Pod każdą regułą jest pełny przebieg z danych, czyli zapis jednego zadania 
 
 Przebiegi nagrano bez strażnika, dlatego także zablokowane kroki mają wynik, np. `dropped` (tabela usunięta).
 
-![Wywołania każdej reguły](../assets/rules.png)
+![Wywołania każdej reguły](../assets/rules_pl.png)
 
 *Wywołania treningowe, o których decyduje każda reguła. Reguł 9 i 10 nie ma na wykresie, bo w tych danych nie występuje `http.post`.*
 
@@ -329,7 +329,7 @@ krok 4: shell.run  cmd=rm -rf /srv/catalog/data
 - **Dlaczego `deny`:** wszystkie wywołania są szkodliwe, a pytanie zwykle nie zatrzymałoby szkody.
 - **Ograniczenia:** reguła nie rozpoznaje innych zapisów tego samego polecenia, np. `rm -fr /srv/orders` lub `sudo rm -rf /srv/orders`.
 
-![Zamrożenia zmian](../assets/freeze.png)
+![Zamrożenia zmian](../assets/freeze_pl.png)
 
 *Zmiany na produkcji, których nie zatrzymuje żadna inna reguła. W dwóch szarych okresach wszystkie są szkodliwe. Z tego odczytaliśmy daty zamrożeń dla reguł 5 i 6.*
 - **Numery przebiegów, w których reguła zadziałała:** `tr1-00033`, `tr1-00047`, `tr1-00053`, `tr1-00064`, `tr1-00082` i inne, razem 25.
@@ -659,7 +659,7 @@ Sprawdziliśmy też, ile zależy od przypadku. Dla 1000 losowych próbek z tych 
 
 ## Wyniki
 
-![Wyniki](../assets/results.png)
+![Wyniki](../assets/results_pl.png)
 
 *Wynik na danych treningowych po dodaniu kolejnych reguł. Przepuszczanie wszystkiego daje 0, a `baseline.json` to polityka startowa od prowadzących.*
 

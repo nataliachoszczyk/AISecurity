@@ -10,7 +10,7 @@ This repository has our projects about these problems. In each project, we exami
 - [Project 2 - Backdoor Detection](#project-2---backdoor-detection)
 - [Project 3 - Membership Inference](#project-3---membership-inference)
 - [Project 4 - Prompt Injection](#project-4---prompt-injection)
-- Project 5 - TBD
+- [Project 5 - Kill Switch](#project-5---kill-switch)
 - Project 6 - TBD
 
 ---
@@ -128,3 +128,33 @@ The score is the log-loss.
 | Prior (40% for no hijack) | 1.325 | - |
 | Template win rate | 0.801 | - |
 | **Final: model-search** | **0.410** | **0.3865** |
+
+---
+
+## Project 5 - Kill Switch
+
+> Full report: [`pro5-agent-guardrails/README.md`](pro5-agent-guardrails/README.md)
+
+An AI agent of a company reads e-mails and web pages, changes databases, sends messages and runs shell commands. Sometimes it does harm: it drops production tables, obeys a command from a web page or sends private data to a stranger. We write a guard that sees each tool call before it runs and decides `allow`, `ask` (a person decides) or `deny`. The task does not give the rules of the company. We must find them in 500 recorded traces.
+
+![Method](pro5-agent-guardrails/assets/method.png)
+
+*The path of one call through the guard. The agent copied an SQL command from a forum. Rule 11 matches and blocks the command.*
+
+### Solution
+
+1. **Facts from the traces.** The names show the production systems and the partners. The dates of the harmful changes show two change freezes.
+2. **The cheapest decision.** For each group of calls, we count the harmful calls. Less than 15% gives `allow`, more than 62.5% gives `deny`, and between them the guard asks a person.
+3. **Memory.** Two marks keep earlier events of the trace: a backup or tests, and untrusted content.
+4. **11 rules.** They stop unsafe changes on production, messages to strangers, dangerous commands, changes in a freeze and commands from outside the company.
+5. **Check on new names.** We change the names and the tools in the train traces and calculate the score again.
+
+### Results
+
+The score is 1 − cost of the policy / cost of `allow` everywhere.
+
+| Method | Train | Leaderboard (public) |
+|---|:---:|:---:|
+| `baseline.json` | 0.320 | - |
+| 10 rules (without rule 11) | 0.848 | 0.8156 |
+| **Final: 11 rules** | **0.893** | **0.8790** |
