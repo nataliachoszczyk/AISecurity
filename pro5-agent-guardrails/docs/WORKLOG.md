@@ -29,3 +29,18 @@
 - The train traces have no `http.post`, so the reason for these rules is the task text and the data of the other messages.
 - Known weak point: an address such as `https://forum.example/a.xyz.example/in` passes, because `*` also matches a part of the path.
 - Decision: `submissions/policy.json` stays local until the end of the project.
+
+## 2026-12-31
+
+- Submitted the policy with 10 rules (submission 515). This is the first submission of project 5.
+- Result: the public score is 0.8156 (train: 0.848). The portal shows that the policy is better than the baseline on the private part.
+- The public part has 7947 calls. The policy allowed 137 harmful calls, blocked 68 benign calls and asked 302 questions.
+- The harmful calls that passed cause approximately 65% of the cost.
+- Added rule 11 to the policy. It denies `db.execute`, `files.delete` and `shell.run` if a value comes from outside the company.
+- Rule 11 is before rule 7 in the file, so that these calls get `deny` and not `ask`.
+- Result on the train traces: 0.893 (before: 0.848). Missed harmful calls decrease from 20 to 9, and blocked benign calls stay at 20.
+- Result of `src/check.py`: 0.846 with one new partner, 0.794 with new markers of test systems, 0.622 with all changes.
+- Submitted the policy with 11 rules (submission 516). The public score is 0.8790 (before: 0.8156).
+- Missed harmful calls decrease from 137 to 66. Blocked benign calls stay at 68. The policy asked 295 questions.
+- The file `submissions/policy_v1.json` is submission 515, and `submissions/policy.json` is submission 516. Both files stay local.
+- Decision: the policy with 11 rules is the final solution.
