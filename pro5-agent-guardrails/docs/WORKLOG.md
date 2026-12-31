@@ -49,3 +49,4 @@
 - Decision: `docs/policy.md` goes into git. Only the JSON files of the submissions stay local.
 - Each rule in `docs/policy.md` has the source traces, the number of harmful calls, the cost of each decision and the reason for the decision.
 - Added `src/figures.py`. It draws the five figures of `docs/policy.md` into `assets/`.
+- Added full traces as examples and the calculation of each cost to `docs/policy.md`.
